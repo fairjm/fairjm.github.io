@@ -6,7 +6,7 @@
   <link href="https://bingowith.me/atom.xml" rel="self"/>
   
   <link href="https://bingowith.me/"/>
-  <updated>2026-09-12T16:50:15.352Z</updated>
+  <updated>2026-10-29T16:43:39.129Z</updated>
   <id>https://bingowith.me/</id>
   
   <author>
@@ -15,6 +15,29 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>IDEA 中 Maven 依赖全部报红：Guice/MissingImplementation 报错处理</title>
+    <link href="https://bingowith.me/2026/10/28/idea-maven-guice-missing-implementation-fix/"/>
+    <id>https://bingowith.me/2026/10/28/idea-maven-guice-missing-implementation-fix/</id>
+    <published>2026-10-27T16:00:00.000Z</published>
+    <updated>2026-10-29T16:43:39.129Z</updated>
+    
+    
+    <summary type="html">&lt;p&gt;有段时间没有初始化新项目了，都是改现有项目。&lt;/p&gt;
+&lt;p&gt;这次有个新需求，就用最新的 Spring Boot 写，结果用 IDEA 自带的 Spring Initializr 初始化之后，项目里所有依赖都报红。&lt;br&gt;Project 里也没有任何 Library，Reload 和 Sync 了下 Maven，结果都一样。&lt;br&gt;想着估计 IDEA 又抽风了，清空缓存（Invalidate Caches）重启还是老样子。&lt;br&gt;但用本地的 &lt;code&gt;mvn&lt;/code&gt; 以及项目初始化之后自带的 &lt;code&gt;mvnw&lt;/code&gt; 跑都是正常的。&lt;/p&gt;
+&lt;p&gt;一查发现原来是旧版本 IDEA 的 Bug。&lt;/p&gt;</summary>
+    
+    
+    
+    
+    <category term="Java" scheme="https://bingowith.me/tags/Java/"/>
+    
+    <category term="IDEA" scheme="https://bingowith.me/tags/IDEA/"/>
+    
+    <category term="Maven" scheme="https://bingowith.me/tags/Maven/"/>
+    
+  </entry>
   
   <entry>
     <title>对Anthropic 2026年9月报告中的蒸馏指控的看法</title>
@@ -308,9 +331,9 @@
     
     <category term="SSR" scheme="https://bingowith.me/tags/SSR/"/>
     
-    <category term="Next.js" scheme="https://bingowith.me/tags/Next-js/"/>
-    
     <category term="SPA" scheme="https://bingowith.me/tags/SPA/"/>
+    
+    <category term="Next.js" scheme="https://bingowith.me/tags/Next-js/"/>
     
     <category term="CSR" scheme="https://bingowith.me/tags/CSR/"/>
     
@@ -585,29 +608,6 @@
     <category term="llm" scheme="https://bingowith.me/tags/llm/"/>
     
     <category term="claude" scheme="https://bingowith.me/tags/claude/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>Next.js使用filerobot-image-editor</title>
-    <link href="https://bingowith.me/2025/05/18/nextjs-filerobot-image-editor/"/>
-    <id>https://bingowith.me/2025/05/18/nextjs-filerobot-image-editor/</id>
-    <published>2025-05-18T09:44:00.000Z</published>
-    <updated>2025-05-18T09:44:00.000Z</updated>
-    
-    
-    <summary type="html">&lt;p&gt;想在工具站里集成一下图片编辑工具，找了一圈发现&lt;a href=&quot;https://github.com/scaleflex/filerobot-image-editor&quot;&gt;filerobot-image-editor&lt;/a&gt;相当不错。&lt;/p&gt;
-&lt;p&gt;按照&lt;code&gt;nextjs&lt;/code&gt;的官方文档来的，什么 lazy, dymanic 都用上了，还是嗝屁了，最后还是直接用 cdn js+浏览器端 js 解决不把模块引入了, 记录一下解法。&lt;/p&gt;
-&lt;p&gt;最后的效果见: &lt;a href=&quot;https://merchmindai.net/tools/image-editor?from=dev-blog&quot;&gt;Image Editor | merchmindai&lt;/a&gt;&lt;/p&gt;</summary>
-    
-    
-    
-    
-    <category term="nextjs" scheme="https://bingowith.me/tags/nextjs/"/>
-    
-    <category term="filerobot-image-editor" scheme="https://bingowith.me/tags/filerobot-image-editor/"/>
-    
-    <category term="CSR" scheme="https://bingowith.me/tags/CSR/"/>
     
   </entry>
   
