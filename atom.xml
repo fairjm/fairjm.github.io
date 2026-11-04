@@ -6,7 +6,7 @@
   <link href="https://bingowith.me/atom.xml" rel="self"/>
   
   <link href="https://bingowith.me/"/>
-  <updated>2026-10-29T16:43:39.129Z</updated>
+  <updated>2026-11-04T15:42:13.778Z</updated>
   <id>https://bingowith.me/</id>
   
   <author>
@@ -15,6 +15,40 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>为什么 GPT 在 Pi 中调用工具时会把参数写全？</title>
+    <link href="https://bingowith.me/2026/11/04/why-gpt-fills-all-tool-parameters-in-pi/"/>
+    <id>https://bingowith.me/2026/11/04/why-gpt-fills-all-tool-parameters-in-pi/</id>
+    <published>2026-11-03T16:00:00.000Z</published>
+    <updated>2026-11-04T15:42:13.778Z</updated>
+    
+    
+    <summary type="html">&lt;p&gt;注：文章使用了 &lt;code&gt;Pi&lt;/code&gt; 和 &lt;code&gt;GPT 6.1 terra&lt;/code&gt; 进行整理和润色。并尽可能人工修改了一些不说人话的表述😂。&lt;/p&gt;
+&lt;p&gt;在 &lt;code&gt;Pi&lt;/code&gt; 使用 &lt;code&gt;GPT&lt;/code&gt; 模型并且用 &lt;code&gt;Responses API&lt;/code&gt; 形式调用工具时，你可能见过这样的情况：明明只需要一个搜索关键词，模型却把工具定义里的可选参数也一一写出来，填上空字符串、空数组或 &lt;code&gt;false&lt;/code&gt;。如果对应字段的 schema 允许 &lt;code&gt;null&lt;/code&gt;，模型也可能填入 &lt;code&gt;null&lt;/code&gt;。&lt;/p&gt;
+&lt;p&gt;这不一定是模型“过度积极”地使用工具，也不一定是提示词要求它这么做。一个值得检查的原因是：&lt;strong&gt;工具 schema 可能在发送或处理过程中变成了严格模式要求的形式，使原本可选的字段也必须出现在调用中。&lt;/strong&gt;&lt;/p&gt;
+&lt;h2 id=&quot;从一个现象说起&quot;&gt;&lt;a href=&quot;#从一个现象说起&quot; class=&quot;headerlink&quot; title=&quot;从一个现象说起&quot;&gt;&lt;/a&gt;从一个现象说起&lt;/h2&gt;&lt;p&gt;假设一个搜索工具的 &lt;code&gt;query&lt;/code&gt; 是必填参数，&lt;code&gt;domainFilter&lt;/code&gt;、&lt;code&gt;includeContent&lt;/code&gt;、&lt;code&gt;provider&lt;/code&gt; 和 &lt;code&gt;modelId&lt;/code&gt; 是可选参数。你只是想做一次普通搜索，期待的调用可能是：&lt;/p&gt;
+&lt;figure class=&quot;highlight json&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;gutter&quot;&gt;&lt;pre&gt;&lt;span class=&quot;line&quot;&gt;1&lt;/span&gt;&lt;br&gt;&lt;/pre&gt;&lt;/td&gt;&lt;td class=&quot;code&quot;&gt;&lt;pre&gt;&lt;span class=&quot;line&quot;&gt;&lt;span class=&quot;punctuation&quot;&gt;&amp;#123;&lt;/span&gt; &lt;span class=&quot;attr&quot;&gt;&amp;quot;query&amp;quot;&lt;/span&gt;&lt;span class=&quot;punctuation&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;string&quot;&gt;&amp;quot;Pi tool calling&amp;quot;&lt;/span&gt; &lt;span class=&quot;punctuation&quot;&gt;&amp;#125;&lt;/span&gt;&lt;/span&gt;&lt;br&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/figure&gt;
+
+&lt;p&gt;但实际看到的可能更像这样：&lt;/p&gt;
+&lt;figure class=&quot;highlight json&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;gutter&quot;&gt;&lt;pre&gt;&lt;span class=&quot;line&quot;&gt;1&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;line&quot;&gt;2&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;line&quot;&gt;3&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;line&quot;&gt;4&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;line&quot;&gt;5&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;line&quot;&gt;6&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;line&quot;&gt;7&lt;/span&gt;&lt;br&gt;&lt;/pre&gt;&lt;/td&gt;&lt;td class=&quot;code&quot;&gt;&lt;pre&gt;&lt;span class=&quot;line&quot;&gt;&lt;span class=&quot;punctuation&quot;&gt;&amp;#123;&lt;/span&gt;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;line&quot;&gt;  &lt;span class=&quot;attr&quot;&gt;&amp;quot;query&amp;quot;&lt;/span&gt;&lt;span class=&quot;punctuation&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;string&quot;&gt;&amp;quot;Pi tool calling&amp;quot;&lt;/span&gt;&lt;span class=&quot;punctuation&quot;&gt;,&lt;/span&gt;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;line&quot;&gt;  &lt;span class=&quot;attr&quot;&gt;&amp;quot;domainFilter&amp;quot;&lt;/span&gt;&lt;span class=&quot;punctuation&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;punctuation&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;punctuation&quot;&gt;]&lt;/span&gt;&lt;span class=&quot;punctuation&quot;&gt;,&lt;/span&gt;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;line&quot;&gt;  &lt;span class=&quot;attr&quot;&gt;&amp;quot;includeContent&amp;quot;&lt;/span&gt;&lt;span class=&quot;punctuation&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;literal&quot;&gt;&lt;span class=&quot;keyword&quot;&gt;false&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;punctuation&quot;&gt;,&lt;/span&gt;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;line&quot;&gt;  &lt;span class=&quot;attr&quot;&gt;&amp;quot;provider&amp;quot;&lt;/span&gt;&lt;span class=&quot;punctuation&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;string&quot;&gt;&amp;quot;&amp;quot;&lt;/span&gt;&lt;span class=&quot;punctuation&quot;&gt;,&lt;/span&gt;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;line&quot;&gt;  &lt;span class=&quot;attr&quot;&gt;&amp;quot;modelId&amp;quot;&lt;/span&gt;&lt;span class=&quot;punctuation&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;string&quot;&gt;&amp;quot;&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;line&quot;&gt;&lt;span class=&quot;punctuation&quot;&gt;&amp;#125;&lt;/span&gt;&lt;/span&gt;&lt;br&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/figure&gt;
+
+&lt;p&gt;上面的 JSON 只是说明现象的简化示例，不代表某次真实请求。关键区别是：在普通 schema 中，可选字段通常可以省略；在严格模式所要求的 schema 中，对象的所有属性都需要列为必填。要保留“没有提供值”的语义，一种做法是在 schema 中明确允许字段取 &lt;code&gt;null&lt;/code&gt;。严格模式本身不会自动允许或要求使用 &lt;code&gt;null&lt;/code&gt;。&lt;/p&gt;
+&lt;p&gt;以这个例子中的 &lt;code&gt;provider&lt;/code&gt; 和 &lt;code&gt;modelId&lt;/code&gt; 为例：它们主要用于选择部分 LLM 提供商及其模型，以调用这些提供商的搜索能力。只有打算使用相应的 LLM 提供商搜索能力时，才需要按工具要求填写；普通搜索通常应当省略它们。若模型为了“填满参数”而传入空值或不匹配的值，工具可能尝试使用错误的提供商或模型配置，进而导致搜索失败。&lt;/p&gt;
+&lt;p&gt;因此，这不只是调用记录看起来冗长：模型多填的参数可能改变工具用途，甚至让原本能成功的调用因为多写了参数失败。&lt;/p&gt;</summary>
+    
+    
+    
+    
+    <category term="GPT" scheme="https://bingowith.me/tags/GPT/"/>
+    
+    <category term="AI" scheme="https://bingowith.me/tags/AI/"/>
+    
+    <category term="Pi" scheme="https://bingowith.me/tags/Pi/"/>
+    
+    <category term="LLM" scheme="https://bingowith.me/tags/LLM/"/>
+    
+  </entry>
   
   <entry>
     <title>IDEA 中 Maven 依赖全部报红：Guice/MissingImplementation 报错处理</title>
@@ -106,9 +140,9 @@
     
     
     
-    <category term="GPT" scheme="https://bingowith.me/tags/GPT/"/>
-    
     <category term="Codex" scheme="https://bingowith.me/tags/Codex/"/>
+    
+    <category term="GPT" scheme="https://bingowith.me/tags/GPT/"/>
     
   </entry>
   
@@ -192,9 +226,9 @@
     
     
     
-    <category term="编码" scheme="https://bingowith.me/tags/%E7%BC%96%E7%A0%81/"/>
-    
     <category term="Codex" scheme="https://bingowith.me/tags/Codex/"/>
+    
+    <category term="编码" scheme="https://bingowith.me/tags/%E7%BC%96%E7%A0%81/"/>
     
     <category term="AI" scheme="https://bingowith.me/tags/AI/"/>
     
@@ -331,9 +365,9 @@
     
     <category term="SSR" scheme="https://bingowith.me/tags/SSR/"/>
     
-    <category term="SPA" scheme="https://bingowith.me/tags/SPA/"/>
-    
     <category term="Next.js" scheme="https://bingowith.me/tags/Next-js/"/>
+    
+    <category term="SPA" scheme="https://bingowith.me/tags/SPA/"/>
     
     <category term="CSR" scheme="https://bingowith.me/tags/CSR/"/>
     
@@ -584,30 +618,6 @@
     <category term="CDN" scheme="https://bingowith.me/tags/CDN/"/>
     
     <category term="RSC" scheme="https://bingowith.me/tags/RSC/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>[翻译]我如何使用 Claude Code</title>
-    <link href="https://bingowith.me/2025/06/17/how-i-use-claude-code/"/>
-    <id>https://bingowith.me/2025/06/17/how-i-use-claude-code/</id>
-    <published>2025-06-16T16:54:00.000Z</published>
-    <updated>2025-06-16T16:54:00.000Z</updated>
-    
-    
-    <summary type="html">&lt;p&gt;&lt;strong&gt;原文出处:&lt;/strong&gt; &lt;a href=&quot;https://spiess.dev/blog/how-i-use-claude-code&quot;&gt;https://spiess.dev/blog/how-i-use-claude-code&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;一个月前，我订阅了 Claude Max。在此之前，我已经使用包括 Claude Code 在内的 AI 代理一段时间了，但随着统一价格的推出，我的使用量猛增，它已成为我许多任务的日常驱动力。我发现自己现在去 VS Code 的次数少了很多。&lt;/p&gt;
-&lt;p&gt;由于 AI 代理目前对每个人来说都是新事物，我想分享一些我最近注意到模式可能会很有趣。以下是我如何使用 Claude code。&lt;/p&gt;
-&lt;h2 id=&quot;开始新对话-Start-New-Threads&quot;&gt;&lt;a href=&quot;#开始新对话-Start-New-Threads&quot; class=&quot;headerlink&quot; title=&quot;开始新对话 (Start New Threads)&quot;&gt;&lt;/a&gt;开始新对话 (Start New Threads)&lt;/h2&gt;&lt;p&gt;如果说我希望你从这篇文章中学到一件事，那就是你应该更频繁地调用 &lt;code&gt;/clear&lt;/code&gt;。&lt;/p&gt;
-&lt;p&gt;AI 代理往往随着对话时间的延长而变得更不可预测。当你提出不同问题时尤其如此。我发现即使这意味着重复一些指令，创建一个新的提示通常会更有效。&lt;/p&gt;
-&lt;p&gt;一旦我开始更积极地这样做，我的结果就显著改善了。而且我绝对不是唯一一个提出这个建议的人。&lt;/p&gt;</summary>
-    
-    
-    
-    
-    <category term="llm" scheme="https://bingowith.me/tags/llm/"/>
-    
-    <category term="claude" scheme="https://bingowith.me/tags/claude/"/>
     
   </entry>
   
