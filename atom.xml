@@ -6,7 +6,7 @@
   <link href="https://bingowith.me/atom.xml" rel="self"/>
   
   <link href="https://bingowith.me/"/>
-  <updated>2026-12-02T16:21:53.709Z</updated>
+  <updated>2026-12-26T14:22:46.431Z</updated>
   <id>https://bingowith.me/</id>
   
   <author>
@@ -15,6 +15,29 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>AI 辅助编程，为什么越写越累？</title>
+    <link href="https://bingowith.me/2026/12/26/why-ai-coding-feels-more-tiring/"/>
+    <id>https://bingowith.me/2026/12/26/why-ai-coding-feels-more-tiring/</id>
+    <published>2026-12-25T16:00:00.000Z</published>
+    <updated>2026-12-26T14:22:46.431Z</updated>
+    
+    
+    <summary type="html">&lt;p&gt;上来先叠一下甲，本文只讨论用于生产项目、需要长期维护的 AI 辅助编程。把代码当作完全不存在的 vibe coding 等方式，不在此次讨论范围内。AI 写的代码需不需要看，需不需要 review 等话题也不讨论。这里说的是人作为主导，AI 作为实习生的用法。&lt;/p&gt;
+&lt;p&gt;对于 vibe coding，可能不是累，而是空虚吧。&lt;/p&gt;
+&lt;p&gt;在我日常实践中，有 AI 的帮助，把需求实现出来的速度的确更快了。本来需要几天才能完成的需求，有 AI 辅助的情况下，可能几个小时就搞定了。&lt;/p&gt;
+&lt;p&gt;但是有时候却觉得更加累了。&lt;/p&gt;
+&lt;p&gt;我发现一个很主要的问题，就是对边际效益的思考减少了。说白了，就是多加这一段逻辑，到底能解决多少实际问题，值不值得为了它增加这么多复杂度。&lt;/p&gt;</summary>
+    
+    
+    
+    
+    <category term="AI" scheme="https://bingowith.me/tags/AI/"/>
+    
+    <category term="编程" scheme="https://bingowith.me/tags/%E7%BC%96%E7%A8%8B/"/>
+    
+  </entry>
   
   <entry>
     <title>升级 Xcode 27 后 Expo 项目闪退：从 SDK 54 直接升到 58 就修好了</title>
@@ -585,29 +608,6 @@
     <category term="javascript" scheme="https://bingowith.me/tags/javascript/"/>
     
     <category term="mysql" scheme="https://bingowith.me/tags/mysql/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>Next.js 如何在客户端导航时获取上一页(referer)</title>
-    <link href="https://bingowith.me/2025/07/17/nextjs-client-navigation-get-previous-page/"/>
-    <id>https://bingowith.me/2025/07/17/nextjs-client-navigation-get-previous-page/</id>
-    <published>2025-07-16T16:00:00.000Z</published>
-    <updated>2025-07-16T16:00:00.000Z</updated>
-    
-    
-    <summary type="html">&lt;p&gt;想给之前上线的工具站做个博客数据统计: &lt;a href=&quot;https://merchmindai.net/blog/zh/1&quot;&gt;blogs&lt;/a&gt;。&lt;/p&gt;
-&lt;p&gt;理所当然用到了&lt;code&gt;document.referer&lt;/code&gt;，最方便的获取上一个页面的方式，结果发现获取到的都是第一次 load 的页面，而不是导航前的那个页面。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;为什么会这样？&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;Next.js 在生产环境中默认采用前端导航（&lt;code&gt;Client-side Navigation&lt;/code&gt;）的方式。这意味着页面加载完之后，在网站内部点击链接时，浏览器并不会执行一次完整的页面刷新。相反，Next.js 会在客户端通过 JavaScript 异步加载新页面的数据和组件，然后更新 DOM。&lt;/p&gt;
-&lt;p&gt;这种类似 &lt;strong&gt;单页应用（SPA）&lt;/strong&gt; 的行为导致了一个关键问题：&lt;br&gt;&lt;code&gt;document.referrer&lt;/code&gt; 的值在页面首次加载后保持不变。当通过内部链接从&lt;code&gt;blog/zh/1&lt;/code&gt;导航到 &lt;code&gt;blog/zh/post/[slug]&lt;/code&gt; 时，由于没有发生完整的页面重载，&lt;code&gt;document.referrer&lt;/code&gt; 的值仍然会是最初访问网站的那个值，而不是&lt;code&gt;blog/zh/1&lt;/code&gt;。&lt;/p&gt;</summary>
-    
-    
-    
-    
-    <category term="nextjs" scheme="https://bingowith.me/tags/nextjs/"/>
-    
-    <category term="SPA" scheme="https://bingowith.me/tags/SPA/"/>
     
   </entry>
   
